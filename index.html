@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,Arial;
+  background:linear-gradient(135deg,#0b0f1a,#05070f);
+  color:white;
+}
+header{
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+h1{margin:0;font-size:26px}
+#clock{font-size:18px;opacity:.8}
+
+#search{
+  width:90%;
+  max-width:500px;
+  margin:20px auto;
+  display:block;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  background:#111827;
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+.card:hover{
+  transform:translateY(-6px) scale(1.03);
+  background:#1f2937;
+}
+.card span{
+  font-size:40px;
+  display:block;
+}
+.card p{
+  margin:10px 0 0;
+  opacity:.85;
+}
+footer{
+  text-align:center;
+  padding:15px;
+  opacity:.4;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Hub</h1>
+  <div id="clock"></div>
+</header>
+
+<input id="search" placeholder="Search..." onkeyup="filterCards()">
+
+<div class="grid" id="grid">
+
+  <!-- EDIT THESE LINKS -->
+  <div class="card" onclick="go('https://example.com')">
+    <span>🎮</span>
+    <p>Games</p>
+  </div>
+
+  <div class="card" onclick="go('https://example.com')">
+    <span>🕹️</span>
+    <p>Arcade</p>
+  </div>
+
+  <div class="card" onclick="go('https://example.com')">
+    <span>🌐</span>
+    <p>Web Tools</p>
+  </div>
+
+  <div class="card" onclick="go('https://example.com')">
+    <span>🎥</span>
+    <p>Videos</p>
+  </div>
+
+  <div class="card" onclick="go('https://example.com')">
+    <span>📦</span>
+    <p>Apps</p>
+  </div>
+
+  <div class="card" onclick="go('https://example.com')">
+    <span>⚡</span>
+    <p>Quick Links</p>
+  </div>
+
+</div>
+
+<footer>
+  Personal hub • Fast • Simple
+</footer>
+
+<script>
+function go(url){
+  window.open(url,'_blank');
+}
+
+function filterCards(){
+  const q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
+  });
+}
+
+function clock(){
+  const d=new Date();
+  document.getElementById("clock").textContent=
+    d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+setInterval(clock,1000);
+clock();
+</script>
+
+</body>
+</html>
